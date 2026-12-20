@@ -1,0 +1,31 @@
+name: Publish signed Fairshare update
+on:
+  push:
+    branches: [main]
+    paths: [channel.txt]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the signed distribution and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha256sum --check SHA256SUMS
+          IFS='|' read -r format revision code version size hash layout < channel.txt
+          [[ "$format" == Fairshare-1 && "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$revision" =~ ^[0-9]+$ ]]
+          apk="Fairshare-$version.apk"
+          [[ $(stat -c %s "$apk") == "$size" ]]
+          echo "$hash  $apk" | sha256sum -c -
+          if gh release view "v$version" >/dev/null 2>&1; then
+            gh release create "ui-$revision" --latest --title "Fairshare UI $revision" --notes "Cấu hình giao diện cho Fairshare $version." channel.txt
+          else
+            gh release create "v$version" --latest --title "Fairshare $version" --notes "Cài đè APK lên bản cũ cùng chữ ký. Tệp channel.txt dành cho ứng dụng." "$apk" channel.txt
+          fi
