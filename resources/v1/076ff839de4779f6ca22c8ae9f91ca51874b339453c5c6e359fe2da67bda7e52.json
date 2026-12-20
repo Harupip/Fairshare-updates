@@ -1,0 +1,8 @@
+{
+  "layout": "default",
+  "skyLight": "#d7edc7",
+  "skyDark": "#295344",
+  "sunLight": "#fff0ae",
+  "sunDark": "#fce5a1",
+  "buttonRadius": 16
+}
