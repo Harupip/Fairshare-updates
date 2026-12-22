@@ -2,7 +2,7 @@
 
 Kênh cập nhật chính thức cho ứng dụng Fairshare Android cài trực tiếp.
 
-- [Tải Fairshare 3.3.5](https://github.com/Harupip/Fairshare-updates/releases/download/v3.3.5/Fairshare-3.3.5.apk)
+- [Tải Fairshare 3.3.6](https://github.com/Harupip/Fairshare-updates/releases/download/v3.3.6/Fairshare-3.3.6.apk)
 - [Các bản phát hành](https://github.com/Harupip/Fairshare-updates/releases)
 
 Cài đè lên bản cũ có cùng chữ ký để giữ dữ liệu ứng dụng. Fairshare tự kiểm tra khi mở ứng dụng và mỗi 15 phút trong lúc sử dụng. Tài nguyên mới được áp dụng tự động. Android yêu cầu xác nhận khi cần cài APK mới.
